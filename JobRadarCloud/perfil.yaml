@@ -1,0 +1,48 @@
+# =====================================================================
+#  TU PERFIL - de aquí sale el MATCH. Ajústalo con tu CV real.
+# =====================================================================
+nombre: "Andrés"
+
+cargos_objetivo:
+  - Application Support Analyst
+  - Technical Support Analyst
+  - IT Support Analyst
+  - Production Support Analyst
+  - Service Desk Analyst
+  - Infrastructure Analyst
+  - Cloud Support Associate
+  - IT Operations Analyst
+  - Junior Data Analyst
+  - Data Analyst
+  - Reporting Analyst
+  - Automation Analyst
+  - Business Intelligence Analyst
+  - Analista de Soporte
+  - Analista de Infraestructura
+  - Analista de Datos
+  - Analista de Automatización
+
+# skill: [palabras que la representan], peso (1 a 3)
+skills:
+  soporte de aplicaciones: {palabras: ["application support", "soporte de aplicaciones", "soporte funcional", "functional support"], peso: 3}
+  gestión de incidentes:   {palabras: ["incident", "incidente", "ticket", "itsm", "service desk", "mesa de ayuda"], peso: 3}
+  troubleshooting:         {palabras: ["troubleshoot", "diagnóstico", "root cause", "resolución de problemas"], peso: 2}
+  infraestructura:         {palabras: ["infrastructure", "infraestructura", "servidores", "servers", "windows server"], peso: 2}
+  cloud / azure:           {palabras: ["azure", "cloud", "nube", "aws"], peso: 2}
+  python:                  {palabras: ["python"], peso: 2}
+  sql:                     {palabras: ["sql", "database", "base de datos"], peso: 2}
+  excel:                   {palabras: ["excel", "spreadsheet", "hojas de cálculo"], peso: 2}
+  power bi / reportes:     {palabras: ["power bi", "dashboard", "reporting", "reportes", "tableau"], peso: 2}
+  automatización:          {palabras: ["automation", "automatización", "power automate", "rpa", "scripting"], peso: 2}
+  itil:                    {palabras: ["itil"], peso: 1}
+  servicenow:              {palabras: ["servicenow", "service now", "aranda", "jira"], peso: 1}
+  inglés:                  {palabras: ["english", "inglés", "bilingual", "bilingüe"], peso: 1}
+
+# Si el título tiene alguna de estas palabras, se baja el match
+excluir_titulo: ["senior", "sr.", "sr ", "lead", "manager", "gerente", "principal", "director", "head of", "architect", "arquitecto"]
+
+ubicaciones_ok: ["colombia", "barranquilla", "bogotá", "bogota", "medellín", "medellin", "cali", "remote", "remoto", "latam", "latin america", "anywhere"]
+
+alertas:
+  match_minimo: 70        # por debajo de esto NUNCA te escribe
+  prioridad_minima: 75    # prioridad necesaria para mandar Telegram
