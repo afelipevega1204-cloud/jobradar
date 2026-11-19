@@ -1,0 +1,42 @@
+name: JobRadar
+
+on:
+  schedule:
+    - cron: "3-59/5 * * * *"   # cada 5 min (minutos 3, 8, 13…) para evitar la hora en punto
+  workflow_dispatch: {}          # botón "Run workflow" para probar a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Buscar vacantes
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GMAIL_USUARIO: ${{ secrets.GMAIL_USUARIO }}
+          GMAIL_CLAVE_APP: ${{ secrets.GMAIL_CLAVE_APP }}
+          EMPRESAS_LEVER: ${{ vars.EMPRESAS_LEVER }}
+          EMPRESAS_GREENHOUSE: ${{ vars.EMPRESAS_GREENHOUSE }}
+        run: python radar.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "jobradar-bot"
+          git config user.email "jobradar-bot@users.noreply.github.com"
+          git add data/vacantes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "radar: vacantes actualizadas"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
