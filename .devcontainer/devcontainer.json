@@ -1,0 +1,10 @@
+{
+  "name": "Radar SECOP I",
+  "build": { "dockerfile": "../Dockerfile", "context": ".." },
+  "forwardPorts": [7860],
+  "portsAttributes": {
+    "7860": { "label": "Radar SECOP I", "onAutoForward": "openBrowser" }
+  },
+  "postStartCommand": "mkdir -p /tmp/nginx /tmp/supervisor && setsid nohup supervisord -c /app/deploy/supervisord.conf > /tmp/radar.log 2>&1 &",
+  "hostRequirements": { "cpus": 2 }
+}
